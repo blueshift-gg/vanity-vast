@@ -9,5 +9,5 @@ PATTERNS=""
 for p in "$@"; do PATTERNS+=" --pattern $p"; done
 
 vastai create instance "$OFFER" \
-  --image "$IMAGE" --disk 10 --ssh --direct \
+  --image "$IMAGE" --disk 5 --ssh --direct \
   --onstart-cmd "tmux new -d -s grind 'vanity grind --base $BASE --owner $OWNER$PATTERNS --num-gpus \$(nvidia-smi -L | wc -l) ${VANITY_FLAGS:-} 2>&1 | tee /root/vanity.log'"

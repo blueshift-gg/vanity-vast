@@ -2,7 +2,12 @@
 
 Docker image with Rust and [cavemanloverboy/vanity](https://github.com/cavemanloverboy/vanity) (CUDA build), for grinding Solana vanity addresses on Vast.ai.
 
-**Image:** `ghcr.io/blueshift-gg/vanity:latest` (also tagged with the vanity version, e.g. `:0.10.1`)
+| Tag | Contents | Size (compressed) |
+|-----|----------|-------------------|
+| `latest`, `0.10.1` | `vanity` binary on `nvidia/cuda` base | ~100 MB |
+| `dev`, `0.10.1-dev` | Full CUDA toolkit + Rust + `vanity`, for rebuilding on the box | ~5 GB |
+
+Use `latest` unless you need to recompile.
 
 Built for compute capabilities 75, 80, 86, 89, 90, 120 (Turing through Blackwell / RTX 5090). Requires a host driver supporting CUDA ≥ 12.8.
 
@@ -12,7 +17,7 @@ Create a template with:
 
 - **Image:** `ghcr.io/blueshift-gg/vanity:latest`
 - **Launch mode:** SSH
-- **Disk:** 15 GB
+- **Disk:** 5 GB (20 GB for `:dev`)
 - **On-start script:**
 
 ```bash

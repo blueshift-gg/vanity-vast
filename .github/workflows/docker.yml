@@ -30,7 +30,21 @@ jobs:
         id: v
         run: echo "version=$(grep -oP '^ARG VANITY_VERSION=\K.*' Dockerfile)" >> "$GITHUB_OUTPUT"
 
-      - uses: docker/build-push-action@v6
+      - name: Build and push dev (CUDA toolkit + Rust)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: dev
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ghcr.io/blueshift-gg/vanity:dev
+            ghcr.io/blueshift-gg/vanity:${{ steps.v.outputs.version }}-dev
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build and push slim
+        uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/amd64
@@ -39,4 +53,3 @@ jobs:
             ghcr.io/blueshift-gg/vanity:latest
             ghcr.io/blueshift-gg/vanity:${{ steps.v.outputs.version }}
           cache-from: type=gha
-          cache-to: type=gha,mode=max
